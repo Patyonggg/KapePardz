@@ -298,7 +298,7 @@
     .site-footer { background-color: var(--color-espresso-dark); color: var(--color-parchment); padding: var(--space-16) 0 var(--space-6) 0; }
     .footer-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-12); margin-bottom: var(--space-16); }
     @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .footer-grid { grid-template-columns: 2fr 1.5fr 1.5fr 2fr; gap: var(--space-8); } }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: 2fr 1.5fr 1.5fr; gap: var(--space-8); } }
     .footer-logo { display: block; margin-bottom: var(--space-4); }
     .footer-logo-img { height: 170px; width: auto; object-fit: contain; }
     .footer-tagline { font-size: var(--text-sm); color: rgba(252, 249, 242, 0.7); margin-bottom: var(--space-6); }
@@ -330,13 +330,53 @@
     .cookie-btn:hover { background-color: var(--color-terracotta); }
 
     /* ── MOBILE MENU ── */
-    .nav-mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 98; }
-    .nav-mobile-overlay.open { display: block; }
-    .nav-links-mobile { display: none; flex-direction: column; position: fixed; top: 0; right: 0; height: 100%; width: 75%; max-width: 300px; background: var(--color-parchment); z-index: 99; padding: var(--space-16) var(--space-8) var(--space-8); gap: var(--space-6); box-shadow: -4px 0 20px rgba(0,0,0,0.15); transform: translateX(100%); transition: transform var(--transition-base); }
-    .nav-links-mobile.open { display: flex; transform: translateX(0); }
-    .nav-links-mobile .nav-link { font-size: var(--text-base); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-parchment-dark); }
-    .nav-links-mobile .btn-primary { margin-top: var(--space-4); text-align: center; }
-    .nav-close-btn { position: absolute; top: var(--space-4); right: var(--space-4); font-size: var(--text-2xl); background: none; border: none; cursor: pointer; color: var(--color-espresso); min-height: 44px; min-width: 44px; display: flex; align-items: center; justify-content: center; }
+    /* Overlay — always in DOM, fades in/out */
+    .nav-mobile-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      z-index: 200;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .nav-mobile-overlay.open { opacity: 1; visibility: visible; }
+
+    /* Drawer — always flex, slides in/out */
+    .nav-links-mobile {
+      display: flex; flex-direction: column;
+      position: fixed; top: 0; right: 0; height: 100%;
+      width: 78%; max-width: 300px;
+      background: var(--color-parchment);
+      z-index: 201;
+      padding: var(--space-16) var(--space-8) var(--space-8);
+      gap: var(--space-2);
+      box-shadow: -6px 0 30px rgba(0,0,0,0.18);
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), visibility 0.35s ease;
+    }
+    .nav-links-mobile.open { transform: translateX(0); visibility: visible; }
+    .nav-links-mobile .nav-link {
+      font-size: var(--text-base); padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--color-parchment-dark);
+      opacity: 0; transform: translateX(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .nav-links-mobile.open .nav-link { opacity: 1; transform: translateX(0); }
+    .nav-links-mobile.open .nav-link:nth-child(2) { transition-delay: 0.08s; }
+    .nav-links-mobile.open .nav-link:nth-child(3) { transition-delay: 0.14s; }
+    .nav-links-mobile.open .nav-link:nth-child(4) { transition-delay: 0.20s; }
+    .nav-links-mobile.open .nav-link:nth-child(5) { transition-delay: 0.26s; }
+    .nav-links-mobile .btn-primary {
+      margin-top: var(--space-6); text-align: center;
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.3s ease 0.3s, transform 0.3s ease 0.3s;
+    }
+    .nav-links-mobile.open .btn-primary { opacity: 1; transform: translateY(0); }
+    .nav-close-btn {
+      position: absolute; top: var(--space-4); right: var(--space-4);
+      font-size: var(--text-2xl); background: none; border: none; cursor: pointer;
+      color: var(--color-espresso); min-height: 44px; min-width: 44px;
+      display: flex; align-items: center; justify-content: center;
+    }
     .mobile-menu-btn { font-size: var(--text-2xl); padding: var(--space-2); }
 
     /* ── MOBILE GLOBAL FIXES ── */
@@ -407,18 +447,18 @@
 
   <section class="ticker-section" aria-label="Social Proof Highlights">
     <div class="ticker-track" aria-hidden="true">
-      <span class="ticker-item">★ Best Coffee in San Juan 2026</span><span class="ticker-separator">✦</span>
-      <span class="ticker-item">★ Abung Main Branch</span><span class="ticker-separator">✦</span>
-      <span class="ticker-item">★ San Juan, Poblacion Branch</span><span class="ticker-separator">✦</span>
-      <span class="ticker-item">★ Rosario Branch</span><span class="ticker-separator">✦</span>
-      <span class="ticker-item">★ Open 11am–11pm Daily</span><span class="ticker-separator">✦</span>
-      <span class="ticker-item">★ Free WiFi Always</span><span class="ticker-separator">✦</span>
-      <span class="ticker-item">★ Best Coffee in San Juan 2026</span><span class="ticker-separator">✦</span>
-      <span class="ticker-item">★ Abung Main Branch</span><span class="ticker-separator">✦</span>
-      <span class="ticker-item">★ San Juan, Poblacion Branch</span><span class="ticker-separator">✦</span>
-      <span class="ticker-item">★ Rosario Branch</span><span class="ticker-separator">✦</span>
-      <span class="ticker-item">★ Open 11am–11pm Daily</span><span class="ticker-separator">✦</span>
-      <span class="ticker-item">★ Free WiFi Always</span><span class="ticker-separator">✦</span>
+      <span class="ticker-item">Best Coffee in San Juan 2026</span><span class="ticker-separator">✦</span>
+      <span class="ticker-item">Abung Main Branch</span><span class="ticker-separator">✦</span>
+      <span class="ticker-item">San Juan, Poblacion Branch</span><span class="ticker-separator">✦</span>
+      <span class="ticker-item">Rosario Branch</span><span class="ticker-separator">✦</span>
+      <span class="ticker-item">Open 11am–11pm Daily</span><span class="ticker-separator">✦</span>
+      <span class="ticker-item">Free WiFi Always</span><span class="ticker-separator">✦</span>
+      <span class="ticker-item">Best Coffee in San Juan 2026</span><span class="ticker-separator">✦</span>
+      <span class="ticker-item">Abung Main Branch</span><span class="ticker-separator">✦</span>
+      <span class="ticker-item">San Juan, Poblacion Branch</span><span class="ticker-separator">✦</span>
+      <span class="ticker-item">Rosario Branch</span><span class="ticker-separator">✦</span>
+      <span class="ticker-item">Open 11am–11pm Daily</span><span class="ticker-separator">✦</span>
+      <span class="ticker-item">Free WiFi Always</span><span class="ticker-separator">✦</span>
     </div>
   </section>
 
@@ -594,9 +634,7 @@
         <div class="story-image-wrapper">
           <img src="kapestory.png" alt="Farmer hand-picking ripe red coffee cherries during harvest season" class="story-img" loading="lazy" width="800" height="1067">
         </div>
-        <div class="story-caption-card">
-          <p class="story-caption-text">Harvest season in the highlands, hand-selecting this month's roast.</p>
-        </div>
+
       </div>
       <div class="story-content" data-animate="fadeInUp">
         <div style="
@@ -781,14 +819,7 @@
           </div>
         </div>
 
-        <div class="footer-col" data-animate="fadeInUp">
-          <h3 class="footer-heading">Get Weekly Specials</h3>
-          <form class="newsletter-form">
-            <label for="newsletter-email" style="display:none;">Email address</label>
-            <input type="email" id="newsletter-email" class="newsletter-input" placeholder="Email address" required>
-            <button type="submit" class="newsletter-btn">Subscribe</button>
-          </form>
-        </div>
+
 
       </div>
 
